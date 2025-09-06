@@ -1,0 +1,110 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "PEScript",
+	"patterns": [
+		{
+			"include": "#keywords"
+		},
+		{
+			"include": "#strings"
+		}
+	],
+	"repository": {
+		"keywords": {
+			"patterns": [
+				{
+					"name": "keyword.control.pescript",
+					"match": "\\b(if|while|for|return)\\b"
+				}
+			]
+		},
+		"strings": {
+			"name": "string.quoted.double.pescript",
+			"begin": "\"",
+			"end": "\"",
+			"patterns": [
+				{
+					"name": "constant.character.escape.pescript",
+					"match": "\\\\."
+				}
+			]
+		}
+	},
+	"scopeName": "source.script",
+	"patterns": [
+		{
+			"include": "#expression"
+		}
+	],
+	"repository": {
+		"expression": {
+			"patterns": [
+				{
+					"include": "#peComment"
+				},			
+				{
+					"include": "#peObject1"
+				},
+				{
+					"include": "#peObject2"
+				},
+				{
+					"include": "#peObject3"
+				},
+				{
+					"include": "#peObject4"
+				},
+				{
+					"include": "#peObject5"
+				},
+				{
+					"include": "#peObject6"
+				}
+			]
+		},
+		"peComment": {
+			"begin": "'.*",
+			"end": "$",
+			"beginCaptures": {
+				"0": {
+					"name": "punctuation.paren.open"
+				}
+			},
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.paren.close"
+				}
+			},
+			"name": "pe.comment",
+			"patterns": [
+				{
+					"include": "#expression"
+				}
+			]
+		},
+		"peObject1": {
+			"match": "\\b(area|controller|name|life|action|Action|Act|Animation|Area|Avi|Beam|Button|Camera|Conditions|Controller|Ctrlpt|Cut_plane|Edit|From|Image|Interval|Key_map|Knob|Line|MagicMenu|Material|MDL|Menu|Message|Module|Page|Program|Property|Repeat|Settings|Shift|Sky|Slider|Sound|Stretch|Texture|Text|Tick|Track|Transparency|Trigger|Twinkle|Viewport|Window)\\b",
+			"name": "pe.object1"
+		},
+		"peObject2": {
+			"match": "\\b(clickCtrlpt|enableOperator|setMenuCaption|enableObject|pluginCall|camSetCamera|enableCtrlptGroup|reaction|rect|astart|enableCtrlpt|setImagePosition|setButtonPosition|enableGroup|program|showField|Axis|Bitmap|BITMAP_templ|Center|Color|Content|CURDIR|Dial|Enable|Fadeout|Field|Filename|Font|Frame|From|Group|Line|Id|Include|Index|Initial|Int|Life|Mode|Name|Normal|Variables|Path|Point|Polyline|Position|Radius|Range|Rect|Reaction|Reference|Scale|Sequence|Size|String|Speed|Speedup|SystemMenu|Switch|Time|Type|Value|Key)\\b",
+			"name": "pe.object2"
+		},
+		"peObject3": {
+			"match": "\\b(activate|annotation|begin|boot|hide|show|mouse|move|out|system|boot|Count|to|and|or|enable|disable|lock|unlock|all|include|Script|return)\\b",
+			"name": "pe.object3"
+		},
+		"peObject4": {
+			"match": "\\b(bool|byte|dword|false|float|handle|int|long|string|true|void|word|class|type|values)\\b",
+			"name": "pe.object4"
+		},
+		"peObject5":{
+			"match": "(\\.|if|else|else if|while|for|<|=|==|:|,)",
+			"name": "pe.object5"
+		},
+		"peObject6":{
+			"match": "(\"(.*)\")",
+			"name": "pe.object6"
+		}
+	}
+}

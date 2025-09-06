@@ -1,0 +1,59 @@
+{
+  "name": "pescript-lang-theme",
+  "displayName": "pescript-lang-theme",
+  "description": "pescript lang and theme",
+  "version": "0.0.3",
+  "publisher": "wangjianjun",
+  "engines": {
+    "vscode": "^1.69.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "languages": [
+			{
+				"id": "pescript",
+				"aliases": [
+					"PEScript",
+					"pescript"
+				],
+				"extensions": [
+					".script"
+				],
+				"configuration": "./language-configuration.json"
+			}
+		],
+    "grammars": [
+			{
+				"language": "pescript",
+				"scopeName": "source.script",
+				"path": "./syntaxes/pescript.tmLanguage.json"
+			}
+		],
+    "themes": [
+			{
+				"label": "pescript theme dark",
+				"uiTheme": "vs-dark",
+				"path": "./themes/pescript-color-theme-dark.json"
+			},
+			{
+				"label": "pescript theme light",
+				"uiTheme": "vs",
+				"path": "./themes/pescript-color-theme-light.json"
+			}
+		],
+		"iconThemes": [
+			{
+				"id": "file-icons",
+				"label": "File Icons",
+				"path": "./icons/file-icons-icon-theme.json"
+			},
+			{
+				"id": "file-icons-colourless",
+				"label": "File Icons (Colourless)",
+				"path": "./icons/file-icons-colourless-icon-theme.json"
+			}
+		]
+  }
+}
